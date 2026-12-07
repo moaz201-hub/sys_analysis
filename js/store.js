@@ -587,7 +587,7 @@
         } else {
           navHtml = `
             <div class="menu-group-label">Authentication</div>
-            <a href=BASE_PATH + "auth-profile.html" class="active">
+            <a href="${BASE_PATH}auth-profile.html" class="active">
               <span class="ico">${ICONS.user}</span> Sign In / Sign Up
             </a>
           `;
@@ -645,7 +645,7 @@
                   </button>`
                 : ""
             }
-            <a href=BASE_PATH + "auth-profile.html" class="user" title="Account & Profile">
+            <a href="${BASE_PATH}auth-profile.html" class="user" title="Account & Profile">
               <span class="avatar">${initials}</span>
               <span class="user-info">
                 <strong>${user ? user.name : "Guest"}</strong>
