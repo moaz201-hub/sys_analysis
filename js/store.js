@@ -473,6 +473,24 @@
     if (!localStorage.getItem(KEYS.TERMS)) write(KEYS.TERMS, DEFAULT_TERMS);
     if (!localStorage.getItem(KEYS.REQUESTS)) write(KEYS.REQUESTS, DEFAULT_REQUESTS);
     if (!localStorage.getItem(KEYS.ALERTS)) write(KEYS.ALERTS, DEFAULT_ALERTS);
+    try {
+      const rawUsers = localStorage.getItem(KEYS.USERS) || "";
+      if (/northbridge|alex/i.test(rawUsers)) {
+        [KEYS.USERS, KEYS.REQUESTS, KEYS.ALERTS].forEach((k) => {
+          const val = localStorage.getItem(k);
+          if (val) {
+            localStorage.setItem(
+              k,
+              val
+                .replace(/Northbridge/g, "Capital")
+                .replace(/northbridge/g, "capital")
+                .replace(/Alex/g, "Marwan")
+                .replace(/alex/g, "marwan")
+            );
+          }
+        });
+      }
+    } catch (e) {}
     saveWindowState();
   }
 
