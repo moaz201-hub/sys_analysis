@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg – Courses Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try { var t = null; if (location.hash && location.hash.indexOf("#s=") === 0) { t = JSON.parse(decodeURIComponent(location.hash.slice(3))).theme; } if (!t) t = localStorage.getItem("theme"); if (!t && window.name && window.name.indexOf("UNIREG_STATE:") === 0) { t = JSON.parse(window.name.slice(13)).theme; } document.documentElement.dataset.theme = t || "dark"; } catch (e) {}</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div id="regBanner"></div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Courses Catalog</h2>
+            <p>Browse all available courses and filter by department, schedule day, or time period.</p>
+          </div>
+          <span class="pill neutral" id="resultsCount">Showing 0 courses</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="catalogSearch" class="control search-box" placeholder="Search by code, title, or instructor...">
+          <select id="deptFilter" class="control" aria-label="Filter by department">
+            <option value="ALL">All Departments</option>
+            <option value="CS">Computer Science (CS)</option>
+            <option value="IS">Information Systems (IS)</option>
+            <option value="ENG">Engineering (ENG)</option>
+            <option value="BUS">Business (BUS)</option>
+            <option value="SCI">Science (SCI)</option>
+          </select>
+          <select id="dayFilter" class="control" aria-label="Filter by day">
+            <option value="ALL">All Days</option>
+            <option value="Sun/Tue">Sun / Tue</option>
+            <option value="Mon/Wed">Mon / Wed</option>
+            <option value="Thu">Thu</option>
+          </select>
+          <select id="timeFilter" class="control" aria-label="Filter by time period">
+            <option value="ALL">All Times</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="openOnlyFilter"> Open seats only
+          </label>
+          <button type="button" class="btn ghost sm" id="resetFilters">Reset</button>
+        </div>
+
+        <div class="box">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Course</th>
+                  <th>Credits</th>
+                  <th>Prerequisite</th>
+                  <th>Instructor</th>
+                  <th>Schedule</th>
+                  <th>Seats</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="courseTableBody"></tbody>
+            </table>
+          </div>
+          <div class="box-body" id="emptyState" hidden style="text-align:center;color:var(--muted);">
+            No courses match your current search or filter criteria.
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">© 2026 Northbridge University — Course Registration Portal. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <script src="js/store.js"></script>
+  <script src="js/courses-catalog.js"></script>
+</body>
+</html>

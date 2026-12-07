@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg – Advisor Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try { var t = null; if (location.hash && location.hash.indexOf("#s=") === 0) { t = JSON.parse(decodeURIComponent(location.hash.slice(3))).theme; } if (!t) t = localStorage.getItem("theme"); if (!t && window.name && window.name.indexOf("UNIREG_STATE:") === 0) { t = JSON.parse(window.name.slice(13)).theme; } document.documentElement.dataset.theme = t || "dark"; } catch (e) {}</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="section-heading">
+          <div>
+            <h2>Academic Advisor Dashboard</h2>
+            <p>Review student registration requests and send academic alerts or advising notes.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Pending Requests</h3>
+            <div class="number" id="advPending">0</div>
+          </div>
+          <div class="card">
+            <h3>Approved Requests</h3>
+            <div class="number" id="advApproved">0</div>
+          </div>
+          <div class="card">
+            <h3>Rejected Requests</h3>
+            <div class="number" id="advRejected">0</div>
+          </div>
+          <div class="card">
+            <h3>Sent Alerts</h3>
+            <div class="number" id="advAlerts">0</div>
+          </div>
+        </div>
+
+        <div id="advisorMsg" class="msg" hidden></div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Student Registration Requests</h2>
+            <select id="reqStatusFilter" class="control" aria-label="Filter requests by status">
+              <option value="ALL">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Student</th>
+                  <th>Course</th>
+                  <th>Prerequisites</th>
+                  <th>Date &amp; Note</th>
+                  <th>Status</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Send Academic Alert / Note to Student</h2>
+          </div>
+          <div class="box-body">
+            <form id="alertForm" class="form" onsubmit="event.preventDefault(); sendAdvisorAlert()">
+              <div class="row">
+                <label class="field">Target Student
+                  <select id="alertStudent">
+                    <option value="202604819">Alex Rivera (202604819)</option>
+                    <option value="202605112">Maya Lin (202605112)</option>
+                  </select>
+                </label>
+                <label class="field">Alert Title *
+                  <input id="alertTitle" placeholder="e.g. Prerequisite Advisory or Credit Overload Warning" required>
+                </label>
+              </div>
+              <label class="field">Academic Note / Message *
+                <textarea id="alertMessage" placeholder="Write guidance, warnings, or registration instructions for the student..." required></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Send Alert to Student</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Recent Sent Alerts &amp; Notes</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Student</th>
+                  <th>Title</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sentAlertsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">© 2026 Northbridge University — Course Registration Portal. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <script src="js/store.js"></script>
+  <script src="js/advisor-dashboard.js"></script>
+</body>
+</html>

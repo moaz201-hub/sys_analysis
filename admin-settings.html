@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg – Admin: Registration Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try { var t = null; if (location.hash && location.hash.indexOf("#s=") === 0) { t = JSON.parse(decodeURIComponent(location.hash.slice(3))).theme; } if (!t) t = localStorage.getItem("theme"); if (!t && window.name && window.name.indexOf("UNIREG_STATE:") === 0) { t = JSON.parse(window.name.slice(13)).theme; } document.documentElement.dataset.theme = t || "dark"; } catch (e) {}</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="section-heading">
+          <div>
+            <h2>Registration Settings (Admin)</h2>
+            <p>Control the student registration window, credit limits, and section seat capacities.</p>
+          </div>
+          <a href="file:///home/moaz/Downloads/sa2/t3/admin-courses.html" class="btn">← Manage Courses</a>
+        </div>
+
+        <div id="settingsMsg" class="msg" hidden></div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Registration Period &amp; Global Rules</h2>
+            <span class="pill" id="regStatusPill">Open</span>
+          </div>
+          <div class="box-body">
+            <form class="form" onsubmit="event.preventDefault(); saveGlobalSettings()">
+              <div class="switch-row">
+                <div>
+                  <strong>Student Registration Period</strong>
+                  <small>When closed, students cannot enroll in new courses on the Registration page.</small>
+                </div>
+                <button type="button" class="toggle-btn" id="regToggleBtn" aria-pressed="true" onclick="toggleRegPeriod()"></button>
+              </div>
+
+              <div class="row">
+                <label class="field">Max Credit Hours per Term
+                  <input id="maxCreditsInput" type="number" min="9" max="24" required>
+                </label>
+                <label class="field">Default Section Seat Capacity
+                  <input id="defaultCapInput" type="number" min="5" max="200" required>
+                </label>
+              </div>
+
+              <label class="field">Registration Announcement Banner
+                <input id="bannerTextInput" type="text" required>
+              </label>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Save Global Settings</button>
+                <button type="button" class="btn" onclick="applyDefaultCapacityToAll()">Apply Default Capacity to All Sections</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Section Seat Capacity Overrides</h2>
+            <small>Adjust the maximum seat capacity for each course section individually</small>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Course</th>
+                  <th>Instructor</th>
+                  <th>Currently Enrolled</th>
+                  <th>Max Seat Capacity</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="capacityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">© 2026 Northbridge University — Course Registration Portal. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <script src="js/store.js"></script>
+  <script src="js/admin-settings.js"></script>
+</body>
+</html>

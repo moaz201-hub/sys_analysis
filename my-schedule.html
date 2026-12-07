@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg – My Schedule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try { var t = null; if (location.hash && location.hash.indexOf("#s=") === 0) { t = JSON.parse(decodeURIComponent(location.hash.slice(3))).theme; } if (!t) t = localStorage.getItem("theme"); if (!t && window.name && window.name.indexOf("UNIREG_STATE:") === 0) { t = JSON.parse(window.name.slice(13)).theme; } document.documentElement.dataset.theme = t || "dark"; } catch (e) {}</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div id="regBanner"></div>
+
+        <div class="section-heading">
+          <div>
+            <h2>My Weekly Schedule</h2>
+            <p>View your weekly lecture timetable and manage or drop enrolled courses.</p>
+          </div>
+          <a href="file:///home/moaz/Downloads/sa2/t3/course-registration.html" class="btn primary">+ Add Courses</a>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Enrolled Courses</h3>
+            <div class="number" id="schCourses">0</div>
+          </div>
+          <div class="card">
+            <h3>Total Registered Credits</h3>
+            <div class="number" id="schCredits">0</div>
+          </div>
+          <div class="card">
+            <h3>Weekly Lecture Sessions</h3>
+            <div class="number" id="schSessions">0</div>
+          </div>
+        </div>
+
+        <div id="scheduleMsg" class="msg" hidden></div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Weekly Timetable (Sun – Thu)</h2>
+          </div>
+          <div class="box-body">
+            <div class="timetable" id="timetableGrid"></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Registered Courses List</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Course</th>
+                  <th>Credits</th>
+                  <th>Instructor</th>
+                  <th>Schedule &amp; Room</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">© 2026 Northbridge University — Course Registration Portal. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <script src="js/store.js"></script>
+  <script src="js/my-schedule.js"></script>
+</body>
+</html>

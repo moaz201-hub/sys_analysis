@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg – Academic Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>try { var t = null; if (location.hash && location.hash.indexOf("#s=") === 0) { t = JSON.parse(decodeURIComponent(location.hash.slice(3))).theme; } if (!t) t = localStorage.getItem("theme"); if (!t && window.name && window.name.indexOf("UNIREG_STATE:") === 0) { t = JSON.parse(window.name.slice(13)).theme; } document.documentElement.dataset.theme = t || "dark"; } catch (e) {}</script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div id="regBanner"></div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Academic Record &amp; GPA</h2>
+            <p>Track your earned, registered, and remaining credit hours along with term-by-term grades.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Cumulative GPA</h3>
+            <div class="number" id="gpa">0.00</div>
+            <div class="sub">Scale: 4.00</div>
+          </div>
+          <div class="card">
+            <h3>Earned Credits</h3>
+            <div class="number" id="earned">0</div>
+            <div class="sub">Completed successfully</div>
+          </div>
+          <div class="card">
+            <h3>Registered This Term</h3>
+            <div class="number" id="registered">0</div>
+            <div class="sub">Currently enrolled</div>
+          </div>
+          <div class="card">
+            <h3>Remaining Credits</h3>
+            <div class="number" id="remaining">0</div>
+            <div class="sub" id="requiredSub">Out of 128 required</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Current Term Courses</h2>
+            <a href="file:///home/moaz/Downloads/sa2/t3/my-schedule.html" class="btn sm">Manage Schedule</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Course</th>
+                  <th>Credits</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="currentBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <h2>Grade History</h2>
+            <select id="termFilter" class="control" aria-label="Filter by term"></select>
+          </div>
+          <div id="history"></div>
+        </div>
+      </main>
+
+      <footer class="footer">© 2026 Northbridge University — Course Registration Portal. All rights reserved.</footer>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <script src="js/store.js"></script>
+  <script src="js/academic-record.js"></script>
+</body>
+</html>
