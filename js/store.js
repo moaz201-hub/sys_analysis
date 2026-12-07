@@ -69,9 +69,9 @@
 
   const DEFAULT_USERS = [
     {
-      name: "Alex Rivera",
+      name: "Marwan Rivera",
       studentId: "202604819",
-      email: "alex@northbridge.edu",
+      email: "marwan@capital.edu",
       password: "password123",
       phone: "+20 100 555 0142",
       department: "Computer Science",
@@ -81,7 +81,7 @@
     {
       name: "Dr. Elena Vance",
       studentId: "ADV001",
-      email: "elena@northbridge.edu",
+      email: "elena@capital.edu",
       password: "password123",
       phone: "+20 100 555 0199",
       department: "Computer Science",
@@ -91,7 +91,7 @@
     {
       name: "System Admin",
       studentId: "ADM001",
-      email: "admin@northbridge.edu",
+      email: "admin@capital.edu",
       password: "password123",
       phone: "+20 100 555 0100",
       department: "Administration",
@@ -317,7 +317,7 @@
     {
       id: "REQ-1001",
       studentId: "202604819",
-      studentName: "Alex Rivera",
+      studentName: "Marwan Rivera",
       courseCode: "CS204",
       courseName: "Software Engineering",
       credits: 3,
@@ -341,7 +341,7 @@
     {
       id: "REQ-1003",
       studentId: "202604819",
-      studentName: "Alex Rivera",
+      studentName: "Marwan Rivera",
       courseCode: "CS301",
       courseName: "Advanced Algorithms",
       credits: 3,
@@ -356,7 +356,7 @@
     {
       id: "ALT-1",
       studentId: "202604819",
-      studentName: "Alex Rivera",
+      studentName: "Marwan Rivera",
       from: "Dr. Elena Vance",
       title: "Registration Reminder",
       message: "Please finalize your Fall 2026 elective selection before September 18.",
@@ -366,7 +366,7 @@
     {
       id: "ALT-2",
       studentId: "202604819",
-      studentName: "Alex Rivera",
+      studentName: "Marwan Rivera",
       from: "Dr. Elena Vance",
       title: "Prerequisite Cleared",
       message: "Your retake of STAT201 (Grade B) has been recorded in your academic transcript.",
@@ -609,7 +609,7 @@
             <div class="brand-logo">${ICONS.cap}</div>
             <div>
               <strong>UniReg</strong>
-              <small>Northbridge Univ.</small>
+              <small>Capital Univ.</small>
             </div>
           </div>
           <nav class="menu" aria-label="Main">
@@ -645,13 +645,17 @@
                   </button>`
                 : ""
             }
-            <a href="${BASE_PATH}auth-profile.html" class="user" title="Account & Profile">
-              <span class="avatar">${initials}</span>
-              <span class="user-info">
-                <strong>${user ? user.name : "Guest"}</strong>
-                <small>${user ? user.studentId : "Not signed in"}</small>
-              </span>
-            </a>
+            ${
+              user
+                ? `<a href="${BASE_PATH}auth-profile.html" class="user" title="Account & Profile">
+                    <span class="avatar">${initials}</span>
+                    <span class="user-info">
+                      <strong>${user.name}</strong>
+                      <small>${user.studentId}</small>
+                    </span>
+                  </a>`
+                : ""
+            }
             <div class="notif-dropdown" id="notifDropdown" hidden>
               <div class="notif-head">
                 <span>Academic Alerts</span>

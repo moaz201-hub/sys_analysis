@@ -147,7 +147,7 @@ if (UniRegLayout.init("registration", "Course Registration")) {
     requests.unshift({
       id: `REQ-${Date.now().toString().slice(-4)}`,
       studentId: user ? user.studentId : "202604819",
-      studentName: user ? user.name : "Alex Rivera",
+      studentName: user ? user.name : "Marwan Rivera",
       courseCode: course.code,
       courseName: course.name,
       credits: course.credits,
