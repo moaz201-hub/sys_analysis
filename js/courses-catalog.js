@@ -138,7 +138,7 @@ if (UniRegLayout.init("catalog", "Courses Catalog")) {
   });
 
   window.selectCourse = function (code) {
-    window.location.href = UniRegStore.withSession(`file:///home/moaz/Downloads/sa2/t3/course-registration.html?add=${encodeURIComponent(code)}`);
+    window.location.href = UniRegStore.withSession(`course-registration.html?add=${encodeURIComponent(code)}`);
   };
 
   applyFilters();
